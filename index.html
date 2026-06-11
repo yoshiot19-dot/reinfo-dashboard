@@ -53,7 +53,7 @@ html,body{height:100%;overflow:hidden;background:var(--cream);color:var(--text);
 table.mt{width:100%;border-collapse:collapse;}
 table.mt th{padding:6px 6px;font-size:9px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;border-bottom:2px solid var(--border2);background:var(--cream);position:sticky;top:0;z-index:1;white-space:nowrap;}
 table.mt td{padding:6px 6px;font-size:11px;border-bottom:1px solid var(--border);vertical-align:middle;}
-table.mt tr:hover td{background:var(--cream);cursor:pointer;}
+table.mt tr:hover td{background:var(--cream);cursor:pointer;}.row-hl td{background:var(--gold-lt)!important;transition:background .4s;}
 .td-ruc{font-family:monospace;font-size:10px;color:var(--muted);white-space:nowrap;}
 .td-nm{max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500;}
 .td-loc{font-size:10px;color:var(--muted);}.td-dep{color:#aab;font-size:9px;}
@@ -98,7 +98,7 @@ table.mt tr:hover td{background:var(--cream);cursor:pointer;}
 .pi-bg{padding:2px 7px;border-radius:3px;font-size:9px;font-weight:700;}
 .bg-ok{background:rgba(26,122,64,.1);color:#1a7a40}.bg-no{background:rgba(107,127,150,.1);color:#6b7f96}
 .bg-obs{background:rgba(200,122,0,.1);color:#c87a00}.bg-dev{background:rgba(180,30,30,.1);color:#b41e1e}.bg-pen{background:rgba(26,79,156,.1);color:#1a4f9c}
-::-webkit-scrollbar{width:4px;height:4px;}::-webkit-scrollbar-track{background:var(--cream);}::-webkit-scrollbar-thumb{background:var(--cream2);border-radius:2px;}</style></head><body><div class="app"><div class="topbar"><div class="ti">⛏</div><div><div class="tt">REINFO · Plantas de Beneficio</div><div class="ts">Formalización Minera · Perú · MINEM · Corte 29/03/2026 · Catastro May 2024</div></div><div class="tr"><span class="badge bg" id="badge-count">2,518 registros</span><span class="badge bo">Mar 2026</span></div></div><div class="body"><div class="sidebar"><div class="tabs"><div class="tab active" data-idx="0">Estadísticas</div><div class="tab" data-idx="1">Filtros</div><div class="tab" data-idx="2">Lista</div></div><div class="tp active" id="tp-0"><div class="scroll"><div class="kg kg3"><div class="kpi k0"><div class="kl">Total</div><div class="kv" id="s-total">0</div><div class="ks">plantas</div></div><div class="kpi k1"><div class="kl">Evaluación</div><div class="kv" id="s-eval">0</div><div class="ks">IGAFOM</div></div><div class="kpi k2"><div class="kl">Aprobadas</div><div class="kv" id="s-apro">0</div><div class="ks">completadas</div></div></div><div class="kg kg3"><div class="kpi k3"><div class="kl">Deptos.</div><div class="kv" id="s-dept">0</div><div class="ks">activos</div></div><div class="kpi k4"><div class="kl">Natural</div><div class="kv" id="s-nat">0</div><div class="ks">titulares</div></div><div class="kpi k5"><div class="kl">Jurídica</div><div class="kv" id="s-jur">0</div><div class="ks">titulares</div></div></div><div class="kg kg3"><div class="kpi k6"><div class="kl">ANA</div><div class="kv" id="s-ana">0</div><div class="ks">aprobados</div></div><div class="kpi k7"><div class="kl">SERFOR</div><div class="kv" id="s-serfor">0</div><div class="ks">aprobados</div></div><div class="kpi k8"><div class="kl">SERNANP</div><div class="kv" id="s-sernanp">0</div><div class="ks">aprobados</div></div></div><div class="sec">Por departamento</div><div class="blist" id="dept-bars"></div><div class="sec">Top 8 departamentos</div><canvas id="chart1" style="width:100%;height:110px;display:block;"></canvas><div class="sec">IGAFOM · Tipo persona</div><canvas id="chart2" style="width:100%;height:80px;display:block;"></canvas></div></div><div class="tp" id="tp-1"><div class="fscroll"><div class="swrap"><span class="sico">🔍</span><input type="text" id="srch" placeholder="RUC, titular, distrito, departamento…" oninput="applyAll()"></div><div class="srch-hint">📌 RUC exacto (11 dígitos) = búsqueda instantánea</div><div class="fg"><div class="fgt">Estado IGAFOM</div><div class="chips" id="ch-igafom"></div></div><div class="fg"><div class="fgt">Departamento</div><div class="chips" id="ch-depto"></div></div><div class="fg"><div class="fgt">Tipo de persona</div><div class="chips" id="ch-tipo"></div></div><div class="fg"><div class="fgt">Macro región</div><div class="chips" id="ch-macro"></div></div><button class="cbtn" onclick="clearAll()">✕ Limpiar filtros</button></div></div><div class="tp" id="tp-2"><div class="pgbar" style="border-top:none;border-bottom:1px solid var(--border2);"><span id="list-count">0 registros</span><button class="print-btn" onclick="printResults()">🖨 Imprimir / PDF</button></div><div class="mtwrap"><table class="mt"><thead><tr><th>RUC</th><th>Titular</th><th>Ubicación</th><th>IGAFOM</th><th>Tipo</th></tr></thead><tbody id="list-body"></tbody></table></div><div class="pgbar"><span id="pg-info">Pág 1/1</span><div style="display:flex;gap:3px;" id="pg-btns"></div></div></div></div><div class="maparea"><div class="mapctrl"><span class="clbl">BASE:</span><button class="mlb active" id="ly-sat" onclick="setLyr('sat',this)">Satélite</button><button class="mlb" id="ly-osm" onclick="setLyr('osm',this)">Estándar</button><button class="mlb" id="ly-topo" onclick="setLyr('topo',this)">Topográfico</button><button class="mlb" id="ly-clarity" onclick="setLyr('clarity',this)">Clarity HD</button><select id="wb-sel" class="wb-sel" onchange="setWayback(this.value)" title="Imagen satelital por fecha (Esri Wayback)"><option value="">📅 Reciente</option><option value="10842">2026-05-28</option><option value="49059">2026-04-30</option><option value="22869">2026-03-26</option><option value="64001">2026-02-26</option><option value="22252">2026-01-29</option><option value="13192">2025-12-18</option><option value="51127">2025-11-20</option><option value="20512">2025-10-23</option><option value="58924">2025-09-25</option><option value="52304">2025-09-04</option><option value="49999">2025-07-31</option><option value="48925">2025-06-26</option></select><div class="csep"></div><span class="clbl">CAPAS:</span><button class="ref-btn active" id="btn-ref" onclick="toggleRef(this)">Límites ON</button><button class="mlb" id="btn-cat" onclick="toggleCatastro(this)">Catastro</button><div class="csep"></div><span class="clbl">COLOR:</span><button class="cm-btn active" onclick="setColorMode('igafom',this)">IGAFOM</button><button class="cm-btn" onclick="setColorMode('tipo',this)">Persona</button><div class="legend" id="map-legend"><div class="li"><div class="ld" style="background:#c87a00;"></div>Evaluación</div><div class="li"><div class="ld" style="background:#1a7a40;"></div>Aprobado</div><div class="li"><div class="ld" style="background:#1a4f9c;"></div>Presentado</div><div class="li"><div class="ld" style="background:#6b7f96;"></div>Sin estado</div></div></div><div id="map"><div id="loading-overlay"><div class="spin"></div><p>Cargando…</p></div><div class="zhint" id="zhint">🔍 Zoom 13+ para etiquetas</div><div class="cstatus" id="cstatus"></div></div></div></div></div><script>(function(G){
+::-webkit-scrollbar{width:4px;height:4px;}::-webkit-scrollbar-track{background:var(--cream);}::-webkit-scrollbar-thumb{background:var(--cream2);border-radius:2px;}</style></head><body><div class="app"><div class="topbar"><div class="ti">⛏</div><div><div class="tt">REINFO · Plantas de Beneficio</div><div class="ts">Formalización Minera · Perú · MINEM · Corte 29/03/2026 · Catastro May 2024</div></div><div class="tr"><span class="badge bg" id="badge-count">2,518 registros</span><span class="badge bo">Mar 2026</span></div></div><div class="body"><div class="sidebar"><div class="tabs"><div class="tab active" data-idx="0">Estadísticas</div><div class="tab" data-idx="1">Filtros</div><div class="tab" data-idx="2">Lista</div></div><div class="tp active" id="tp-0"><div class="scroll"><div class="kg kg3"><div class="kpi k0"><div class="kl">Total</div><div class="kv" id="s-total">0</div><div class="ks">plantas</div></div><div class="kpi k1"><div class="kl">Evaluación</div><div class="kv" id="s-eval">0</div><div class="ks">IGAFOM</div></div><div class="kpi k2"><div class="kl">Aprobadas</div><div class="kv" id="s-apro">0</div><div class="ks">completadas</div></div></div><div class="kg kg3"><div class="kpi k3"><div class="kl">Deptos.</div><div class="kv" id="s-dept">0</div><div class="ks">activos</div></div><div class="kpi k4"><div class="kl">Natural</div><div class="kv" id="s-nat">0</div><div class="ks">titulares</div></div><div class="kpi k5"><div class="kl">Jurídica</div><div class="kv" id="s-jur">0</div><div class="ks">titulares</div></div></div><div class="kg kg3"><div class="kpi k6"><div class="kl">ANA</div><div class="kv" id="s-ana">0</div><div class="ks">aprobados</div></div><div class="kpi k7"><div class="kl">SERFOR</div><div class="kv" id="s-serfor">0</div><div class="ks">aprobados</div></div><div class="kpi k8"><div class="kl">SERNANP</div><div class="kv" id="s-sernanp">0</div><div class="ks">aprobados</div></div></div><div class="sec">Por departamento</div><div class="blist" id="dept-bars"></div><div class="sec">Top 8 departamentos</div><canvas id="chart1" style="width:100%;height:110px;display:block;"></canvas><div class="sec">IGAFOM · Tipo persona</div><canvas id="chart2" style="width:100%;height:80px;display:block;"></canvas></div></div><div class="tp" id="tp-1"><div class="fscroll"><div class="swrap"><span class="sico">🔍</span><input type="text" id="srch" placeholder="RUC, titular, distrito, departamento…" oninput="applyAll()"></div><div class="srch-hint">📌 RUC exacto (11 dígitos) = búsqueda instantánea</div><div class="fg"><div class="fgt">Estado IGAFOM</div><div class="chips" id="ch-igafom"></div></div><div class="fg"><div class="fgt">Departamento</div><div class="chips" id="ch-depto"></div></div><div class="fg"><div class="fgt">Tipo de persona</div><div class="chips" id="ch-tipo"></div></div><div class="fg"><div class="fgt">Macro región</div><div class="chips" id="ch-macro"></div></div><div class="fg"><div class="fgt">Permiso ANA</div><div class="chips" id="ch-ana"></div></div><div class="fg"><div class="fgt">Permiso SERFOR</div><div class="chips" id="ch-serfor"></div></div><div class="fg"><div class="fgt">Permiso SERNANP</div><div class="chips" id="ch-sernanp"></div></div><button class="cbtn" onclick="clearAll()">✕ Limpiar filtros</button></div></div><div class="tp" id="tp-2"><div class="pgbar" style="border-top:none;border-bottom:1px solid var(--border2);"><span id="list-count">0 registros</span><button class="print-btn" onclick="exportCSV()">⬇ CSV</button><button class="print-btn" onclick="printResults()">🖨 Imprimir / PDF</button></div><div class="mtwrap"><table class="mt"><thead><tr><th>RUC</th><th>Titular</th><th>Ubicación</th><th>IGAFOM</th><th>Tipo</th></tr></thead><tbody id="list-body"></tbody></table></div><div class="pgbar"><span id="pg-info">Pág 1/1</span><div style="display:flex;gap:3px;" id="pg-btns"></div></div></div></div><div class="maparea"><div class="mapctrl"><span class="clbl">BASE:</span><button class="mlb active" id="ly-sat" onclick="setLyr('sat',this)">Satélite</button><button class="mlb" id="ly-osm" onclick="setLyr('osm',this)">Estándar</button><button class="mlb" id="ly-topo" onclick="setLyr('topo',this)">Topográfico</button><button class="mlb" id="ly-clarity" onclick="setLyr('clarity',this)">Clarity HD</button><select id="wb-sel" class="wb-sel" onchange="setWayback(this.value)" title="Imagen satelital por fecha (Esri Wayback)"><option value="">📅 Reciente</option><option value="10842">2026-05-28</option><option value="49059">2026-04-30</option><option value="22869">2026-03-26</option><option value="64001">2026-02-26</option><option value="22252">2026-01-29</option><option value="13192">2025-12-18</option><option value="51127">2025-11-20</option><option value="20512">2025-10-23</option><option value="58924">2025-09-25</option><option value="52304">2025-09-04</option><option value="49999">2025-07-31</option><option value="48925">2025-06-26</option></select><div class="csep"></div><span class="clbl">CAPAS:</span><button class="ref-btn active" id="btn-ref" onclick="toggleRef(this)">Límites ON</button><button class="mlb" id="btn-cat" onclick="toggleCatastro(this)">Catastro</button><div class="csep"></div><span class="clbl">COLOR:</span><button class="cm-btn active" onclick="setColorMode('igafom',this)">IGAFOM</button><button class="cm-btn" onclick="setColorMode('tipo',this)">Persona</button><div class="legend" id="map-legend"><div class="li"><div class="ld" style="background:#c87a00;"></div>Evaluación</div><div class="li"><div class="ld" style="background:#1a7a40;"></div>Aprobado</div><div class="li"><div class="ld" style="background:#1a4f9c;"></div>Presentado</div><div class="li"><div class="ld" style="background:#6b7f96;"></div>Sin estado</div></div></div><div id="map"><div id="loading-overlay"><div class="spin"></div><p>Cargando…</p></div><div class="zhint" id="zhint">🔍 Zoom 13+ para etiquetas</div><div class="cstatus" id="cstatus"></div></div></div></div></div><script>(function(G){
 var PI=Math.PI,fl=Math.floor,ce=Math.ceil,mn=Math.min,mx=Math.max,
     pw=Math.pow,ab=Math.abs,sq=Math.sqrt,ex=Math.exp,co=Math.cos,ta=Math.tan,at=Math.atan,lg=Math.log;
 
@@ -229,7 +229,7 @@ Map.prototype._cl=function(e){
   this._pop.style.display='none';
 };
 Map.prototype._spop=function(m,p){
-  var d=this._pop;d.innerHTML=m._ph;d.style.display='block';
+  var d=this._pop;d.innerHTML=m._ph;d.style.display='block';if(m._onclick)m._onclick();
   var pw2=d.offsetWidth||280,ph2=d.offsetHeight||200;
   var x=p.x-pw2/2,y=p.y-ph2-14;
   if(x<4)x=4;if(x+pw2>this._w-4)x=this._w-pw2-4;
@@ -546,7 +546,7 @@ var PCLS=['pill-a','pill-e','pill-p','pill-n'];
 
 var TZ=13, lmap, ch1, ch2, curLyr='sat', refLayer=null, refOn=true, catLayer=null, colorMode='igafom';
 var ALL=[], filtered=[], page=1, PER=50;
-var F={depto:[],igafom:[],tipo:[],macro:[]};
+var F={depto:[],igafom:[],tipo:[],macro:[],ana:[],serfor:[],sernanp:[]};
 var rucIdx={};
 
 /* ── DECODE ── */
@@ -628,7 +628,7 @@ function applyAll(){
     if(F.depto.length&&F.depto.indexOf(D.depto[r[3]])<0)return false;
     if(F.igafom.length&&F.igafom.indexOf(D.estado_igafom[r[7]])<0)return false;
     if(F.tipo.length&&F.tipo.indexOf(D.tipo[r[2]])<0)return false;
-    if(F.macro.length&&F.macro.indexOf(D.macro[r[9]])<0)return false;
+    if(F.macro.length&&F.macro.indexOf(D.macro[r[9]])<0)return false;if(F.ana.length&&F.ana.indexOf(D.ana[r[10]])<0)return false;if(F.serfor.length&&F.serfor.indexOf(D.serfor[r[11]])<0)return false;if(F.sernanp.length&&F.sernanp.indexOf(D.sernanp[r[12]])<0)return false;
     if(q){
       if(![r[0],r[1],D.depto[r[3]],D.prov[r[5]],D.dist[r[4]]].some(function(s){return s.toLowerCase().indexOf(q)>=0;}))return false;
     }
@@ -690,9 +690,9 @@ function updateStats(){
 function renderList(){
   var s=(page-1)*PER, sl=filtered.slice(s,s+PER);
   document.getElementById('list-count').textContent=filtered.length.toLocaleString('es-PE')+' registros';
-  document.getElementById('list-body').innerHTML=sl.map(function(r){
+  document.getElementById('list-body').innerHTML=sl.map(function(r,li){
     var ec=PCLS[r[7]]||'pill-n', tc=r[2]===0?'pill-tj':'pill-tn';
-    return '<tr onclick="flyTo('+r[13]+','+r[14]+')">' +
+    return '<tr id="lr-'+(s+li)+'" onclick="flyTo('+r[13]+','+r[14]+')">' +
       '<td class="td-ruc">'+r[0]+'</td>'+
       '<td class="td-nm" title="'+r[1]+'">'+r[1]+'</td>'+
       '<td class="td-loc">'+D.dist[r[4]]+'<br><span class="td-dep">'+D.depto[r[3]]+'</span></td>'+
@@ -707,6 +707,14 @@ function renderList(){
   if(page<tot) pg+='<button class="pgb" onclick="goPage('+(page+1)+')">&#8250;</button>';
   document.getElementById('pg-btns').innerHTML=pg;
 }
+function highlightRow(r){
+  var gi=filtered.indexOf(r); if(gi<0) return;
+  page=Math.floor(gi/PER)+1; renderList();
+  document.querySelectorAll('.tab').forEach(function(t,i){t.classList.toggle('active',i===2);});
+  document.querySelectorAll('.tp').forEach(function(p,i){p.classList.toggle('active',i===2);});
+  var el=document.getElementById('lr-'+gi);
+  if(el){ el.scrollIntoView({block:'center'}); el.classList.add('row-hl'); setTimeout(function(){el.classList.remove('row-hl');},2200); }
+}
 function goPage(p){page=p;renderList();}
 function flyTo(lat,lon){
   lmap.flyTo(lat,lon,14);
@@ -715,6 +723,19 @@ function flyTo(lat,lon){
 }
 
 /* ── PRINT ── */
+function csvCell(v){v=(v==null?'':String(v));if(/[";\n]/.test(v))v='"'+v.replace(/"/g,'""')+'"';return v;}
+function exportCSV(){
+  var head=['RUC','MINERO','TIPO','ESTADO_IGAFOM','IGAFOM_TIPO','DEPARTAMENTO','PROVINCIA','DISTRITO','MACRO','ZONA_UTM','ANA','SERFOR','SERNANP','LAT','LON'];
+  var lines=[head.join(';')];
+  filtered.forEach(function(r){
+    lines.push([r[0],r[1],D.tipo[r[2]],D.estado_igafom[r[7]],D.igafom_tipo[r[8]],D.depto[r[3]],D.prov[r[5]],D.dist[r[4]],D.macro[r[9]],r[6],D.ana[r[10]],D.serfor[r[11]],D.sernanp[r[12]],r[13],r[14]].map(csvCell).join(';'));
+  });
+  var blob=new Blob(['\ufeff'+lines.join('\r\n')],{type:'text/csv;charset=utf-8;'});
+  var url=URL.createObjectURL(blob),a=document.createElement('a'),ts=new Date().toISOString().slice(0,10);
+  a.href=url;a.download='REINFO_plantas_'+filtered.length+'_'+ts+'.csv';
+  document.body.appendChild(a);a.click();document.body.removeChild(a);
+  setTimeout(function(){URL.revokeObjectURL(url);},1000);
+}
 function printResults(){
   var n=filtered.length;
   var q=document.getElementById('srch').value.trim();
@@ -802,7 +823,7 @@ function buildMarkers(rows){
   var showTT=lmap.getZoom()>=TZ;
   rows.forEach(function(r){
     var m=new MM.Marker(r[13],r[14],{r:6,fill:getColor(r),stroke:'rgba(255,255,255,0.6)',sw:1.5,alpha:0.9});
-    m._ph=ppH(r); if(showTT) m._th=ttH(r);
+    m._ph=ppH(r); if(showTT) m._th=ttH(r); m._onclick=(function(rr){return function(){highlightRow(rr);};})(r);
     lmap.addMarker(m);
   });
   lmap.drawMarkers();
@@ -920,7 +941,7 @@ window.addEventListener('load',function(){
     mkChips('ch-igafom','igafom',D.estado_igafom,ECOL);
     mkChips('ch-depto','depto',D.depto);
     mkChips('ch-tipo','tipo',D.tipo,PCOL);
-    mkChips('ch-macro','macro',D.macro);
+    mkChips('ch-macro','macro',D.macro);mkChips('ch-ana','ana',D.ana);mkChips('ch-serfor','serfor',D.serfor);mkChips('ch-sernanp','sernanp',D.sernanp);
     var mc0={};ALL.forEach(function(r){var k=D.depto[r[3]];mc0[k]=(mc0[k]||0)+1;});
     var t8=Object.entries(mc0).sort(function(a,b){return b[1]-a[1];}).slice(0,8);
     ch1=new MM.BarChart('chart1',t8.map(function(e){return e[0].slice(0,7);}),t8.map(function(e){return e[1];}),t8.map(function(e){return MCOL[e[0]]||'#6b7f96';}));
