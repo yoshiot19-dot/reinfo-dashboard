@@ -1,0 +1,13 @@
+# Versiones antiguas archivadas (no se publican ni versionan)
+archive/
+
+# Artefactos Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Sistema
+Thumbs.db
+desktop.ini
+.DS_Store
